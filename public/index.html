@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Room Reservation System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= LOGIN SECTION (NEW) ================= -->
+  <section id="loginPage" class="login-wrapper">
+    <div class="login-card glass-panel">
+      <header class="login-header">
+        <h1>CARAGA STATE UNIVERSITY</h1>
+        <p>Room Reservation Portal</p>
+      </header>
+      <form id="loginForm" class="login-form">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter username (admin)" required />
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter password (admin123)" required />
+        </div>
+        <button class="primary-btn login-btn" type="submit">Sign In</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= MAIN APP SECTION (YOUR ORIGINAL CODE) ================= -->
+  <main id="mainApp" class="app-shell" style="display: none;">
+    <section class="glass-panel main-panel">
+      <header class="top-header">
+        <div>
+          <h1>CARAGA STATE UNIVERSITY - MAIN</h1>
+          <p>Room Reservation System</p>
+        </div>
+        <div class="admin-pill">Admin</div>
+      </header>
+
+      <nav class="step-nav">
+        <button class="step active" data-panel="dashboard">Dashboard</button>
+        <span class="chevron">›</span>
+        <button class="step" data-panel="add">Add Reservation</button>
+        <span class="chevron">›</span>
+        <button class="step" data-panel="list">Reservation List</button>
+      </nav>
+
+      <section id="dashboardPanel" class="page active">
+        <div class="dashboard-grid">
+          <div class="overview-card glass-card">
+            <h2>Reservation Overview</h2>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span>Total Reservations</span>
+                <strong id="totalCount">0</strong>
+              </div>
+              <div class="stat-box">
+                <span>Pending</span>
+                <strong id="pendingCount">0</strong>
+              </div>
+              <div class="stat-box">
+                <span>Approved</span>
+                <strong id="approvedCount">0</strong>
+              </div>
+              <div class="stat-box">
+                <span>Rejected</span>
+                <strong id="rejectedCount">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <aside class="side-actions">
+            <button class="side-card glass-card" data-panel="add">
+              <div class="side-icon">＋</div>
+              <div>
+                <h3>Add Reservation</h3>
+                <p>Create a new reservation request.</p>
+              </div>
+            </button>
+
+            <button class="side-card glass-card" data-panel="list">
+              <div class="side-icon">☰</div>
+              <div>
+                <h3>Reservation List</h3>
+                <p>View and manage reservations.</p>
+              </div>
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="addPanel" class="page">
+        <div class="wide-card glass-card">
+          <div class="section-title">
+            <h2>Add Reservation</h2>
+            <p>Fill out the reservation details below.</p>
+          </div>
+
+          <form id="reservationForm" class="reservation-form">
+            <div class="input-group">
+                <label for="user_id">User ID</label>
+                <input type="number" id="user_id" placeholder="Enter user ID" required />
+            </div>
+
+            <div class="input-group">
+              <label for="room_id">Room</label>
+              <select id="room_id" required>
+                <option value="">Select room</option>
+                <option value="1">Lab 1 - Computer Laboratory</option>
+                <option value="2">Room 101 - Lecture Room</option>
+                <option value="3">Conference Room - Meeting Room</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label for="reservation_date">Reservation Date</label>
+              <input type="date" id="reservation_date" required />
+            </div>
+
+            <div class="input-group">
+              <label for="start_time">Start Time</label>
+              <input type="time" id="start_time" required />
+            </div>
+
+            <div class="input-group">
+              <label for="end_time">End Time</label>
+              <input type="time" id="end_time" required />
+            </div>
+
+            <div class="input-group full">
+              <label for="purpose">Purpose</label>
+              <textarea id="purpose" rows="4" placeholder="Enter reservation purpose..." required></textarea>
+            </div>
+
+            <button class="primary-btn" type="submit">Submit Reservation</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="listPanel" class="page">
+        <div class="wide-card glass-card">
+          <div class="list-top">
+            <div>
+              <h2>Reservation List</h2>
+              <p>Approve, reject, delete, or search reservation records.</p>
+            </div>
+
+            <input type="text" id="searchInput" placeholder="Search reservation..." />
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Requester</th>
+                  <th>Room</th>
+                  <th>Type</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Purpose</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="reservationTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
